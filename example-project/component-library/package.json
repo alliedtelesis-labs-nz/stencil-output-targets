@@ -57,7 +57,7 @@
     "prettier.dry-run": "pnpm run prettier.base --list-different"
   },
   "devDependencies": {
-    "@stencil/angular-output-target": "workspace:*",
+    "@alliedtelesis-labs-nz/angular-output-target": "workspace:*",
     "@stencil/core": "4.35.1",
     "@stencil/react-output-target": "workspace:*",
     "@stencil/vue-output-target": "workspace:*",
