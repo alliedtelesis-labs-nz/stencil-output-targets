@@ -56,7 +56,11 @@ export const config: WebdriverIO.Config = {
     {
       browserName: 'chrome',
       'goog:chromeOptions': {
-        args: ['--headless'],
+        args: ['--headless', '--disable-dev-shm-usage', '--no-sandbox'],
+        binary: '/usr/bin/google-chrome',
+      },
+      'wdio:chromedriverOptions': {
+        binary: '/usr/bin/chromedriver',
       },
     },
   ],
