@@ -49,7 +49,7 @@ runs:
       run: |
         # Create a temporary package.json with GitHub Packages configuration
         cp package.json package.json.backup
-        
+
         # Update package name and repository info for GitHub Packages
         node -e "
           const fs = require('fs');
@@ -80,7 +80,7 @@ runs:
         # Set npm config for GitHub Packages
         echo "//npm.pkg.github.com/:_authToken=${{ inputs.token }}" > .npmrc
         echo "@alliedtelesis-labs-nz:registry=https://npm.pkg.github.com" >> .npmrc
-        
+
         # Version the package
         if [ "${{ inputs.version-type }}" = "prerelease" ] || [ "${{ inputs.version-type }}" = "prepatch" ] || [ "${{ inputs.version-type }}" = "preminor" ] || [ "${{ inputs.version-type }}" = "premajor" ]; then
           if [ -n "${{ inputs.preid }}" ]; then
