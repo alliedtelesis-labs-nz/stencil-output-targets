@@ -1,4 +1,4 @@
-# @stencil/ssr
+# @alliedtelesis-labs-nz/ssr
 
 > A package for server-side rendering Stencil components.
 
@@ -9,7 +9,7 @@ This package provides utilities for server-side rendering Stencil components in 
 Install this package via:
 
 ```sh
-$ npm install --save-dev @stencil/ssr
+$ npm install --save-dev @alliedtelesis-labs-nz/ssr
 ```
 
 ## Setup
@@ -22,7 +22,7 @@ In your e.g. Vite configuration, add the `stencilSSR` plugin as following:
 
 ```ts
 import { defineConfig } from "vite";
-import { stencilSSR } from "@stencil/ssr";
+import { stencilSSR } from "@alliedtelesis-labs-nz/ssr";
 
 export default defineConfig({
   // ...
@@ -43,7 +43,7 @@ If you are using Next.js, you can wrap your `NextConfig` as following:
 
 ```ts
 // next.conf.mjs
-import stencilSSR from '@stencil/ssr/next';
+import stencilSSR from '@alliedtelesis-labs-nz/ssr/next';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {};
@@ -64,7 +64,7 @@ export default stencilSSR({
 In Webpack configurations you can set up this plugin as following:
 
 ```ts
-const { StencilSSRWebpackPlugin } = require('@stencil/ssr/webpack')
+const { StencilSSRWebpackPlugin } = require('@alliedtelesis-labs-nz/ssr/webpack')
 
 module.exports = {
   //...
@@ -88,7 +88,7 @@ The plugin requires the following options:
 
 #### `module`
 
-The package or module import that exposes your wrapped Stencil components using the [React Output Target](https://www.npmjs.com/package/@stencil/react-output-target).
+The package or module import that exposes your wrapped Stencil components using the [React Output Target](https://www.npmjs.com/package/@alliedtelesis-labs-nz/react-output-target).
 
 ### `from`
 

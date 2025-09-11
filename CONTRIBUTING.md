@@ -32,10 +32,10 @@ pnpm build
 In order to work on specific output targets, you can use the `dev` command to watch for changes:
 
 ```sh
-pnpm run dev.angular # work on @stencil/angular-output-target
-pnpm run dev.react   # work on @stencil/react-output-target
-pnpm run dev.vue     # work on @stencil/vue-output-target
-pnpm run dev.ssr     # work on @stencil/ssr
+pnpm run dev.angular # work on @alliedtelesis-labs-nz/angular-output-target
+pnpm run dev.react   # work on @alliedtelesis-labs-nz/react-output-target
+pnpm run dev.vue     # work on @alliedtelesis-labs-nz/vue-output-target
+pnpm run dev.ssr     # work on @alliedtelesis-labs-nz/ssr
 pnpm run dev         # watches changes on all output targets
 ```
 
@@ -44,9 +44,9 @@ pnpm run dev         # watches changes on all output targets
 You can build individual output targets:
 
 ```sh
-pnpm run build.angular # build @stencil/angular-output-target
-pnpm run build.react   # build @stencil/react-output-target
-pnpm run build.vue     # build @stencil/vue-output-target
+pnpm run build.angular # build @alliedtelesis-labs-nz/angular-output-target
+pnpm run build.react   # build @alliedtelesis-labs-nz/react-output-target
+pnpm run build.vue     # build @alliedtelesis-labs-nz/vue-output-target
 ```
 
 ### Working with Example Projects
@@ -90,18 +90,18 @@ We run a comprehensive test suite including unit tests for individual output tar
 To run unit tests for individual output targets:
 
 ```sh
-pnpm run test.unit.angular # run unit tests for @stencil/angular-output-target
-pnpm run test.unit.react   # run unit tests for @stencil/react-output-target
-pnpm run test.unit.vue     # run unit tests for @stencil/vue-output-target
+pnpm run test.unit.angular # run unit tests for @alliedtelesis-labs-nz/angular-output-target
+pnpm run test.unit.react   # run unit tests for @alliedtelesis-labs-nz/react-output-target
+pnpm run test.unit.vue     # run unit tests for @alliedtelesis-labs-nz/vue-output-target
 pnpm run test.unit         # run unit tests on all output targets
 ```
 
 If you like to run tests on every change, use the watch commands:
 
 ```sh
-pnpm run test.watch.angular # watch unit tests for @stencil/angular-output-target
-pnpm run test.watch.react   # watch unit tests for @stencil/react-output-target
-pnpm run test.watch.vue     # watch unit tests for @stencil/vue-output-target
+pnpm run test.watch.angular # watch unit tests for @alliedtelesis-labs-nz/angular-output-target
+pnpm run test.watch.react   # watch unit tests for @alliedtelesis-labs-nz/react-output-target
+pnpm run test.watch.vue     # watch unit tests for @alliedtelesis-labs-nz/vue-output-target
 pnpm run test.watch         # watch unit tests on all output targets
 ```
 
@@ -132,10 +132,10 @@ This project is structured as a monorepo with the following organization:
 ```
 .
 ├── packages/                          # Stencil Output target packages
-│   ├── angular/                       # @stencil/angular-output-target
-│   ├── react/                         # @stencil/react-output-target
-│   ├── vue/                           # @stencil/vue-output-target
-│   └── ssr/                           # @stencil/ssr (Server-Side Rendering utilities)
+│   ├── angular/                       # @alliedtelesis-labs-nz/angular-output-target
+│   ├── react/                         # @alliedtelesis-labs-nz/react-output-target
+│   ├── vue/                           # @alliedtelesis-labs-nz/vue-output-target
+│   └── ssr/                           # @alliedtelesis-labs-nz/ssr (Server-Side Rendering utilities)
 ├── example-project/                   # Example projects for testing output targets
 │   ├── component-library/             # Core Stencil project that exports components
 │   ├── component-library-angular/     # Angular project consuming Stencil components
@@ -155,10 +155,10 @@ This project is structured as a monorepo with the following organization:
 
 ### Output Target Packages
 
-- **`@stencil/angular-output-target`**: Generates Angular components and modules for Stencil components
-- **`@stencil/react-output-target`**: Creates React component wrappers for Stencil components
-- **`@stencil/vue-output-target`**: Produces Vue component wrappers for Stencil components  
-- **`@stencil/ssr`**: Provides server-side rendering utilities for Stencil components in React applications (supports Webpack, Next.js, and Vite)
+- **`@alliedtelesis-labs-nz/angular-output-target`**: Generates Angular components and modules for Stencil components
+- **`@alliedtelesis-labs-nz/react-output-target`**: Creates React component wrappers for Stencil components
+- **`@alliedtelesis-labs-nz/vue-output-target`**: Produces Vue component wrappers for Stencil components  
+- **`@alliedtelesis-labs-nz/ssr`**: Provides server-side rendering utilities for Stencil components in React applications (supports Webpack, Next.js, and Vite)
 
 ## Pull Request Guidelines
 
@@ -182,7 +182,7 @@ Follow the following order of steps:
 
 - verify the `main` branch passes all tests
 - push a commit that bumps all packages you like to publish (see example of [single package release](https://github.com/stenciljs/output-targets/commit/d62bd2b9e633274a240d11a04f2e366c35ca9085), and [multi package release](https://github.com/stenciljs/output-targets/commit/848cbe1e80391a6ccd6cd43834062bbb15a7a4fb))
-- create a tag for each package being released, e.g. `git tag -a @stencil/ssr@0.2.0`
+- create a tag for each package being released, e.g. `git tag -a @alliedtelesis-labs-nz/ssr@0.2.0`
 - push commit and tags, e.g. `git push origin main --tags`
 - create GitHub releases for each package that is being released (see [example](https://github.com/stenciljs/output-targets/releases/tag/%40stencil%2Freact-output-target%401.2.0))
 - trigger the [release workflow](https://github.com/stenciljs/output-targets/actions/workflows/prod-build.yml) for the package you want to publish

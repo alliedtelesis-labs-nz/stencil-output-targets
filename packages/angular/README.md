@@ -1,4 +1,4 @@
-# @stencil/angular-output-target
+# @alliedtelesis-labs-nz/angular-output-target
 
 Stencil can generate Angular component wrappers for your web components. This allows your Stencil components to be used within an Angular application. The benefits of using Stencil's component wrappers over the standard web components include:
 
@@ -11,12 +11,12 @@ For a detailed guide on how to add the angular output target to a project, visit
 ## Installation
 
 ```bash
-npm install @stencil/angular-output-target
+npm install @alliedtelesis-labs-nz/angular-output-target
 ```
 
 ## Angular Support
 
-| **@stencil/angular-output-target** | **Angular**     |
+| **@alliedtelesis-labs-nz/angular-output-target** | **Angular**     |
 |------------------------------------|-----------------|
 | 0.10.2                             | v18.x and lower |
 | 1.0.0                              | v19.x and above |
@@ -27,7 +27,7 @@ In your `stencil.config.ts` add the following configuration to the `outputTarget
 
 ```ts
 import { Config } from '@stencil/core';
-import { angularOutputTarget } from '@stencil/angular-output-target';
+import { angularOutputTarget } from '@alliedtelesis-labs-nz/angular-output-target';
 
 export const config: Config = {
   namespace: 'demo',
@@ -255,7 +255,7 @@ For optimal tree shaking performance, configure your Stencil project with these 
 
 ```ts
 import { Config } from '@stencil/core';
-import { angularOutputTarget } from '@stencil/angular-output-target';
+import { angularOutputTarget } from '@alliedtelesis-labs-nz/angular-output-target';
 
 export const config: Config = {
   namespace: 'my-component-library',
