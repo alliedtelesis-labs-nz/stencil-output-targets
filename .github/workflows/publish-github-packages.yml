@@ -1,0 +1,82 @@
+name: 'Publish Angular to GitHub Packages'
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: choice
+        description: Which tag should this be published to?
+        options:
+          - latest
+          - next
+          - test
+      version-type:
+        required: true
+        type: choice
+        description: Version bump type
+        options:
+          - patch
+          - minor
+          - major
+          - prepatch
+          - preminor
+          - premajor
+          - prerelease
+      preid:
+        type: choice
+        description: Which prerelease identifier should be used? This is only needed when version type is "prepatch", "preminor", "premajor", or "prerelease".
+        options:
+          - ''
+          - alpha
+          - beta
+          - rc
+          - test
+
+jobs:
+  publish-github-packages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: 📦 Setup pnpm
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+
+      - name: 🟢 Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@alliedtelesis-labs-nz'
+
+      - name: 🔧 Install Dependencies
+        run: pnpm install
+
+      - name: 🏗️ Build Package
+        run: pnpm --filter @alliedtelesis-labs-nz/angular-output-target run build
+
+      - name: 📈 Version Package
+        working-directory: './packages/angular'
+        run: |
+          # Version the package
+          if [ "${{ inputs.version-type }}" = "prerelease" ] || [ "${{ inputs.version-type }}" = "prepatch" ] || [ "${{ inputs.version-type }}" = "preminor" ] || [ "${{ inputs.version-type }}" = "premajor" ]; then
+            if [ -n "${{ inputs.preid }}" ]; then
+              npm version ${{ inputs.version-type }} --preid=${{ inputs.preid }} --no-git-tag-version
+            else
+              npm version ${{ inputs.version-type }} --no-git-tag-version
+            fi
+          else
+            npm version ${{ inputs.version-type }} --no-git-tag-version
+          fi
+
+      - name: 📦 Publish to GitHub Packages
+        working-directory: './packages/angular'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm publish --tag ${{ inputs.tag }}

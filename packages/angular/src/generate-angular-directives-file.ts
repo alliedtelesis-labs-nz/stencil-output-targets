@@ -20,15 +20,17 @@ export function generateAngularDirectivesFile(
     const componentImports = components
       .map((cmpMeta) => {
         const className = dashToPascalCase(cmpMeta.tagName);
-        const componentFile = relativeImport(outputTarget.directivesArrayFile!, `${outputTarget.directivesProxyFile}/../${cmpMeta.tagName}.ts`, '.ts');
+        const componentFile = relativeImport(
+          outputTarget.directivesArrayFile!,
+          `${outputTarget.directivesProxyFile}/../${cmpMeta.tagName}.ts`,
+          '.ts'
+        );
         return `import { ${className} } from '${componentFile}';`;
       })
       .join('\n');
-    
+
     imports = componentImports;
-    directives = components
-      .map((cmpMeta) => dashToPascalCase(cmpMeta.tagName))
-      .join(',\n  ');
+    directives = components.map((cmpMeta) => dashToPascalCase(cmpMeta.tagName)).join(',\n  ');
   } else {
     // Original behavior: import all components from the proxy file
     const proxyPath = relativeImport(outputTarget.directivesArrayFile, outputTarget.directivesProxyFile, '.ts');
