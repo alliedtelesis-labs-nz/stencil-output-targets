@@ -4,9 +4,16 @@ This document explains how to publish the angular-output-target package to GitHu
 
 ## Overview
 
-A new GitHub Actions workflow has been created to publish packages to GitHub Packages instead of NPM. This allows for testing package distribution within the alliedtelesis-labs-nz organization.
+The angular package has been configured to publish to GitHub Packages under the `@alliedtelesis-labs-nz` namespace. This allows for testing package distribution within the alliedtelesis-labs-nz organization.
 
-## Workflow: Publish to GitHub Packages
+## Package Configuration
+
+The `packages/angular/package.json` has been updated with:
+- Package name: `@alliedtelesis-labs-nz/angular-output-target`
+- GitHub Packages registry configuration
+- Repository URL pointing to alliedtelesis-labs-nz organization
+
+## Workflow: Publish Angular to GitHub Packages
 
 **File**: `.github/workflows/publish-github-packages.yml`
 
@@ -16,7 +23,6 @@ This workflow uses `workflow_dispatch` which means it must be triggered manually
 
 ### Inputs
 
-- **package**: Choose which package to publish (currently only `angular` is supported)
 - **tag**: Distribution tag (`latest`, `next`, or `test`)
 - **version-type**: How to bump the version (`patch`, `minor`, `major`, `prepatch`, `preminor`, `premajor`, `prerelease`)
 - **preid**: Prerelease identifier for prerelease versions (`alpha`, `beta`, `rc`, `test`)
@@ -24,22 +30,16 @@ This workflow uses `workflow_dispatch` which means it must be triggered manually
 ### Process
 
 1. The workflow builds the angular package using the existing build process
-2. Temporarily modifies `package.json` to:
-   - Change package name from `@stencil/angular-output-target` to `@alliedtelesis-labs-nz/angular-output-target`
-   - Configure GitHub Packages registry
-   - Update repository information
-3. Versions the package according to the specified version type
-4. Publishes to GitHub Packages under the alliedtelesis-labs-nz organization
-5. Restores the original `package.json` file
+2. Versions the package according to the specified version type
+3. Publishes to GitHub Packages under the alliedtelesis-labs-nz organization
 
 ## Usage
 
 1. Go to the GitHub repository
 2. Navigate to Actions tab
-3. Select "Publish to GitHub Packages" workflow
+3. Select "Publish Angular to GitHub Packages" workflow
 4. Click "Run workflow"
 5. Fill in the required parameters:
-   - Select `angular` as the package
    - Choose appropriate tag (recommend `test` for initial testing)
    - Select version bump type
    - Add preid if using prerelease versions
@@ -69,7 +69,7 @@ To install packages from GitHub Packages, users need to authenticate:
 
 ## Notes
 
-- The original package configuration remains unchanged
-- This setup is specifically for testing under the alliedtelesis-labs-nz namespace
-- The workflow preserves the original `package.json` after publishing
-- All builds and tests continue to use the original configuration
+- The package is permanently configured for the alliedtelesis-labs-nz namespace
+- This setup is specifically for testing under the alliedtelesis-labs-nz organization
+- All builds and tests work with the new package name
+- The workflow is focused solely on the angular package

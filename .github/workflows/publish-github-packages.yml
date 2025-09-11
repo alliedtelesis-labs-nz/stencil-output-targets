@@ -1,14 +1,8 @@
-name: 'Publish to GitHub Packages'
+name: 'Publish Angular to GitHub Packages'
 
 on:
   workflow_dispatch:
     inputs:
-      package:
-        required: true
-        type: choice
-        description: Which package should be published to GitHub Packages?
-        options:
-          - angular
       tag:
         required: true
         type: choice
@@ -64,14 +58,25 @@ jobs:
         run: pnpm install
 
       - name: 🏗️ Build Package
-        run: pnpm --filter @stencil/angular-output-target run build
+        run: pnpm --filter @alliedtelesis-labs-nz/angular-output-target run build
+
+      - name: 📈 Version Package
+        working-directory: './packages/angular'
+        run: |
+          # Version the package
+          if [ "${{ inputs.version-type }}" = "prerelease" ] || [ "${{ inputs.version-type }}" = "prepatch" ] || [ "${{ inputs.version-type }}" = "preminor" ] || [ "${{ inputs.version-type }}" = "premajor" ]; then
+            if [ -n "${{ inputs.preid }}" ]; then
+              npm version ${{ inputs.version-type }} --preid=${{ inputs.preid }} --no-git-tag-version
+            else
+              npm version ${{ inputs.version-type }} --no-git-tag-version
+            fi
+          else
+            npm version ${{ inputs.version-type }} --no-git-tag-version
+          fi
 
       - name: 📦 Publish to GitHub Packages
-        uses: ./.github/workflows/actions/publish-github
-        with:
-          package: ${{ inputs.package }}
-          tag: ${{ inputs.tag }}
-          version-type: ${{ inputs.version-type }}
-          preid: ${{ inputs.preid }}
-          working-directory: './packages/${{ inputs.package }}'
-          token: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: './packages/angular'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm publish --tag ${{ inputs.tag }}
