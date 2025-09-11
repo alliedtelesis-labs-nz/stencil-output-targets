@@ -1,4 +1,4 @@
-import stencilSSR from '@stencil/ssr/next';
+import stencilSSR from '@alliedtelesis-labs-nz/ssr/next';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {};
