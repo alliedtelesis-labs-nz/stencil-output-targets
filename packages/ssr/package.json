@@ -1,5 +1,5 @@
 {
-  "name": "@stencil/ssr",
+  "name": "@alliedtelesis-labs-nz/ssr",
   "version": "0.1.1",
   "description": "A package for server-side rendering Stencil components.",
   "author": "Ionic Team",
@@ -7,10 +7,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stenciljs/output-targets.git"
+    "url": "git+https://github.com/alliedtelesis-labs-nz/stencil-output-targets.git"
   },
   "bugs": {
-    "url": "https://github.com/stenciljs/output-targets/issues"
+    "url": "https://github.com/alliedtelesis-labs-nz/stencil-output-targets/issues"
   },
   "main": "./dist/vite.cjs",
   "module": "./dist/vite.js",
@@ -42,6 +42,7 @@
     "dist/"
   ],
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "scripts": {
