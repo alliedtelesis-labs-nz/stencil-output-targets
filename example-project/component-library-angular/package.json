@@ -1,6 +1,6 @@
 {
   "name": "angular-workspace",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -32,6 +32,7 @@
     "@angular/cli": "^20.0.2",
     "@angular/compiler-cli": "^20.0.0",
     "@types/jest": "^29.5.14",
+    "component-library": "workspace:*",
     "jest": "^29.7.0",
     "jest-canvas-mock": "2",
     "jest-environment-jsdom": "^29.7.0",
@@ -40,7 +41,6 @@
     "ng-packagr": "^20.0.0",
     "ts-jest": "29",
     "ts-node": "^10.9.2",
-    "typescript": "~5.8.2",
-    "component-library": "workspace:*"
+    "typescript": "~5.8.2"
   }
 }
