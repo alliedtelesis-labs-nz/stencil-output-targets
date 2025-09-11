@@ -52,11 +52,21 @@ export const config: WebdriverIO.Config = {
       browserName: 'chrome',
       'goog:chromeOptions': {
         args: process.env.CI ? ['--headless', '--disable-dev-shm-usage', '--no-sandbox'] : ['--disable-dev-shm-usage', '--no-sandbox'],
-        binary: '/usr/bin/google-chrome',
+        ...(process.platform === 'darwin' && {
+          binary: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        }),
+        ...(process.platform === 'win32' && {
+          binary: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        }),
+        ...(process.platform === 'linux' && {
+          binary: '/usr/bin/google-chrome',
+        }),
       },
-      'wdio:chromedriverOptions': {
-        binary: '/usr/bin/chromedriver',
-      },
+      ...(process.platform === 'linux' && {
+        'wdio:chromedriverOptions': {
+          binary: '/usr/bin/chromedriver',
+        },
+      }),
     },
   ],
 
