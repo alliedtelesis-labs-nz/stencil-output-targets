@@ -48,8 +48,22 @@ export const config: WebdriverIO.Config = {
       // capabilities for local browser web tests
       browserName: 'chrome', // or "firefox", "microsoftedge", "safari"
       'goog:chromeOptions': {
-        args: process.env.CI ? ['--headless'] : [],
+        args: process.env.CI ? ['--headless', '--disable-dev-shm-usage', '--no-sandbox'] : ['--disable-dev-shm-usage', '--no-sandbox'],
+        ...(process.platform === 'darwin' && {
+          binary: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        }),
+        ...(process.platform === 'win32' && {
+          binary: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        }),
+        ...(process.platform === 'linux' && {
+          binary: '/usr/bin/google-chrome',
+        }),
       },
+      ...(process.platform === 'linux' && {
+        'wdio:chromedriverOptions': {
+          binary: '/usr/bin/chromedriver',
+        },
+      }),
     },
   ],
 
