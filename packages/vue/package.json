@@ -1,5 +1,5 @@
 {
-  "name": "@stencil/vue-output-target",
+  "name": "@alliedtelesis-labs-nz/vue-output-target",
   "version": "0.11.8",
   "description": "Vue output target for @stencil/core components.",
   "author": "Ionic Team",
@@ -11,10 +11,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stenciljs/output-targets.git"
+    "url": "git+https://github.com/alliedtelesis-labs-nz/stencil-output-targets.git"
   },
   "bugs": {
-    "url": "https://github.com/stenciljs/output-targets/issues"
+    "url": "https://github.com/alliedtelesis-labs-nz/stencil-output-targets/issues"
   },
   "exports": {
     ".": {
@@ -32,6 +32,7 @@
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "scripts": {

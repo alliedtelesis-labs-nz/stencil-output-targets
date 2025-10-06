@@ -39,8 +39,8 @@ describe('createComponentWrappers', () => {
 
 /* eslint-disable */
 
-import type { StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
+import type { StencilReactComponent } from '@alliedtelesis-labs-nz/react-output-target/runtime';
+import { createComponent } from '@alliedtelesis-labs-nz/react-output-target/runtime';
 import { MyComponent as MyComponentElement, defineCustomElement as defineMyComponent } from "my-package/dist/custom-elements/my-component.js";
 import React from 'react';
 
@@ -104,8 +104,8 @@ export { MyComponent } from "./my-component.js";
 
 /* eslint-disable */
 
-import type { StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
+import type { StencilReactComponent } from '@alliedtelesis-labs-nz/react-output-target/runtime';
+import { createComponent } from '@alliedtelesis-labs-nz/react-output-target/runtime';
 import { MyComponent as MyComponentElement, defineCustomElement as defineMyComponent } from "my-package/dist/custom-elements/my-component.js";
 import React from 'react';
 
@@ -216,8 +216,8 @@ export const MyComponent: StencilReactComponent<MyComponentElement, MyComponentE
 
 /* eslint-disable */
 
-import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
+import type { EventName, StencilReactComponent } from '@alliedtelesis-labs-nz/react-output-target/runtime';
+import { createComponent } from '@alliedtelesis-labs-nz/react-output-target/runtime';
 import { type MyComponentCustomEvent } from "my-package";
 import { MyComponent as MyComponentElement, defineCustomElement as defineMyComponent } from "my-package/dist/custom-elements/my-component.js";
 import React from 'react';

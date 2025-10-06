@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { stencilSSR } from '@stencil/ssr';
+import { stencilSSR } from '@alliedtelesis-labs-nz/ssr';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/

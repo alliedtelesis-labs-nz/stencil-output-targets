@@ -1,4 +1,4 @@
-# @stencil/react-output-target
+# @alliedtelesis-labs-nz/react-output-target
 
 Automate the creation of React component wrappers for your Stencil web components.
 
@@ -15,17 +15,17 @@ This package includes an output target for code generation that allows developer
 
 ### Your Stencil Component Library
 
-Install the `@stencil/react-output-target` package in your Stencil project as a development dependency:
+Install the `@alliedtelesis-labs-nz/react-output-target` package in your Stencil project as a development dependency:
 
 ```bash
-npm install @stencil/react-output-target --save-dev
+npm install @alliedtelesis-labs-nz/react-output-target --save-dev
 ```
 
 Configure the output target in your `stencil.config.ts` file:
 
 ```ts
 import { Config } from '@stencil/core';
-import { reactOutputTarget } from '@stencil/react-output-target';
+import { reactOutputTarget } from '@alliedtelesis-labs-nz/react-output-target';
 
 export const config: Config = {
   outputTargets: [
@@ -49,13 +49,13 @@ The component wrappers will be generated in the specified output directory.
 
 ### Your React Application or Library
 
-Install the `@stencil/react-output-target` runtime package in your React project:
+Install the `@alliedtelesis-labs-nz/react-output-target` runtime package in your React project:
 
 ```bash
-npm install @stencil/react-output-target
+npm install @alliedtelesis-labs-nz/react-output-target
 ```
 
-> **Note:** The `@stencil/react-output-target` runtime package is required to use the generated React component wrappers. This package must be a dependency in your React project.
+> **Note:** The `@alliedtelesis-labs-nz/react-output-target` runtime package is required to use the generated React component wrappers. This package must be a dependency in your React project.
 
 Verify or update your `tsconfig.json` file to include the following settings:
 
@@ -68,7 +68,7 @@ Verify or update your `tsconfig.json` file to include the following settings:
 }
 ```
 
-> `moduleResolution": "bundler"` is required to resolve the secondary entry points in the `@stencil/react-output-target` runtime package. You can learn more about this setting in the [TypeScript documentation](https://www.typescriptlang.org/docs/handbook/modules/theory.html#module-resolution).
+> `moduleResolution": "bundler"` is required to resolve the secondary entry points in the `@alliedtelesis-labs-nz/react-output-target` runtime package. You can learn more about this setting in the [TypeScript documentation](https://www.typescriptlang.org/docs/handbook/modules/theory.html#module-resolution).
 
 Verify or install Typescript v5.0 or later in your project:
 

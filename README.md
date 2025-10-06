@@ -1,9 +1,9 @@
-| Project               | Package                                                                                          | Version                                                                                                                                            | Documentation                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| React Output Target   | [`@stencil/react-output-target`](https://www.npmjs.com/package/@stencil/react-output-target)     | [![version](https://img.shields.io/npm/v/@stencil/react-output-target/latest.svg)](https://www.npmjs.com/package/@stencil/react-output-target)     | [README](./packages/react/README.md)                 |
-| Angular Output Target | [`@stencil/angular-output-target`](https://www.npmjs.com/package/@stencil/angular-output-target) | [![version](https://img.shields.io/npm/v/@stencil/angular-output-target/latest.svg)](https://www.npmjs.com/package/@stencil/angular-output-target) | [README](./packages/angular/README.md)               |
-| Vue Output Target     | [`@stencil/vue-output-target`](https://www.npmjs.com/package/@stencil/vue-output-target)         | [![version](https://img.shields.io/npm/v/@stencil/vue-output-target/latest.svg)](https://www.npmjs.com/package/@stencil/vue-output-target)         | [README](./packages/vue/README.md)                   |
-| SSR                   | [`@stencil/ssr`](https://www.npmjs.com/package/@stencil/ssr)                                     | [![version](https://img.shields.io/npm/v/@stencil/ssr/latest.svg)](https://www.npmjs.com/package/@stencil/ssr)                                     | [README](./packages/ssr/README.md)                   |
+| Project               | Package                                                                                                                  | Version                                                                                                                                                                        | Documentation                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| React Output Target   | [`@alliedtelesis-labs-nz/react-output-target`](https://www.npmjs.com/package/@alliedtelesis-labs-nz/react-output-target)     | [![version](https://img.shields.io/npm/v/@alliedtelesis-labs-nz/react-output-target/latest.svg)](https://www.npmjs.com/package/@alliedtelesis-labs-nz/react-output-target)     | [README](./packages/react/README.md)                 |
+| Angular Output Target | [`@alliedtelesis-labs-nz/angular-output-target`](https://www.npmjs.com/package/@alliedtelesis-labs-nz/angular-output-target) | [![version](https://img.shields.io/npm/v/@alliedtelesis-labs-nz/angular-output-target/latest.svg)](https://www.npmjs.com/package/@alliedtelesis-labs-nz/angular-output-target) | [README](./packages/angular/README.md)               |
+| Vue Output Target     | [`@alliedtelesis-labs-nz/vue-output-target`](https://www.npmjs.com/package/@alliedtelesis-labs-nz/vue-output-target)         | [![version](https://img.shields.io/npm/v/@alliedtelesis-labs-nz/vue-output-target/latest.svg)](https://www.npmjs.com/package/@alliedtelesis-labs-nz/vue-output-target)         | [README](./packages/vue/README.md)                   |
+| SSR                   | [`@alliedtelesis-labs-nz/ssr`](https://www.npmjs.com/package/@alliedtelesis-labs-nz/ssr)                                     | [![version](https://img.shields.io/npm/v/@alliedtelesis-labs-nz/ssr/latest.svg)](https://www.npmjs.com/package/@alliedtelesis-labs-nz/ssr)                                     | [README](./packages/ssr/README.md)                   |
 
 # Introduction
 
@@ -16,14 +16,14 @@ Stencil offers output targets for React, Angular, and Vue.
 In your React project, you can use the following command to install the output target:
 
 ```bash
-npm install @stencil/react-output-target
+npm install @alliedtelesis-labs-nz/react-output-target
 ```
 
 Update the `stencil.config.ts` file to include the following:
 
 ```ts
 import type { Config } from '@stencil/core';
-import { reactOutputTarget } from '@stencil/react-output-target';
+import { reactOutputTarget } from '@alliedtelesis-labs-nz/react-output-target';
 
 export const config: Config = {
   // ...
@@ -43,14 +43,14 @@ Read more about using Stencil components in a React application in our [docs](ht
 In your Vue project, you can use the following command to install the output target:
 
 ```bash
-npm install @stencil/vue-output-target
+npm install @alliedtelesis-labs-nz/vue-output-target
 ```
 
 Update the `stencil.config.ts` file to include the following:
 
 ```ts
 import type { Config } from '@stencil/core';
-import { vueOutputTarget } from '@stencil/vue-output-target';
+import { vueOutputTarget } from '@alliedtelesis-labs-nz/vue-output-target';
 
 export const config: Config = {
   // ...
@@ -70,14 +70,14 @@ Read more about using Stencil components in a Vue application in our [docs](http
 In your Angular project, you can use the following command to install the output target:
 
 ```bash
-npm install @stencil/angular-output-target
+npm install @alliedtelesis-labs-nz/angular-output-target
 ```
 
 Update the `stencil.config.ts` file to include the following:
 
 ```ts
 import type { Config } from '@stencil/core';
-import { angularOutputTarget } from '@stencil/angular-output-target';
+import { angularOutputTarget } from '@alliedtelesis-labs-nz/angular-output-target';
 
 export const config: Config = {
   // ...
